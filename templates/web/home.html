@@ -1,4 +1,5 @@
 {% extends "web/base.html" %}
+{% load static %}
 
 {% block title %}
 SENSE Terapi – Duyu Bütünləmə və Uşaq İnkişaf Dəstəyi
@@ -98,11 +99,7 @@ SENSE Terapi – Duyu Bütünləmə və Uşaq İnkişaf Dəstəyi
         {% for m in team %}
           <article class="team-card">
             <div class="team-photo">
-              {% if m.photo %}
-                <img src="{{ m.photo.url }}" alt="{{ m.full_name }}" loading="lazy">
-              {% else %}
-                <div class="team-placeholder" aria-hidden="true"></div>
-              {% endif %}
+              <img src="{% static m.photo %}" alt="{{ m.full_name }}" loading="lazy">
             </div>
 
             <div class="team-body">
@@ -110,10 +107,6 @@ SENSE Terapi – Duyu Bütünləmə və Uşaq İnkişaf Dəstəyi
 
               {% if m.title %}
                 <p class="muted"><strong>{{ m.title }}</strong></p>
-              {% endif %}
-
-              {% if m.branch %}
-                <p class="muted">{{ m.branch.name }}</p>
               {% endif %}
 
               {% if m.bio %}
@@ -129,7 +122,7 @@ SENSE Terapi – Duyu Bütünləmə və Uşaq İnkişaf Dəstəyi
   </div>
 </section>
 
-<!-- BRANCHES (Branch bazlı WhatsApp + foto) -->
+<!-- BRANCHES -->
 <section id="branches" class="section" aria-labelledby="branches-title">
   <div class="wrap">
     <h2 id="branches-title">Filiallarımız</h2>
@@ -138,12 +131,9 @@ SENSE Terapi – Duyu Bütünləmə və Uşaq İnkişaf Dəstəyi
       <div class="cards">
         {% for b in branches %}
           <article class="card">
-            {# Foto: kart içinde, küçük ve daha az boşluk #}
-            {% if b.photo %}
-              <div class="branch-photo">
-                <img src="{{ b.photo.url }}" alt="{{ b.name }}" loading="lazy">
-              </div>
-            {% endif %}
+            <div class="branch-photo">
+              <img src="{% static b.photo %}" alt="{{ b.name }}" loading="lazy">
+            </div>
 
             <h3 class="card-title">{{ b.name }}</h3>
 

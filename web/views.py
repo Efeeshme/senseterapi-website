@@ -1,18 +1,18 @@
 from django.shortcuts import render
-from .models import Branch, TeamMember, Service
+
+from . import content
+
 
 def home(request):
-    branches = Branch.objects.filter(is_active=True)
-    team = TeamMember.objects.filter(is_active=True).select_related("branch")
-    services = Service.objects.filter(is_active=True)
     return render(
         request,
         "web/home.html",
-        {"branches": branches, "team": team, "services": services},
+        {
+            "branches": content.BRANCHES,
+            "team": content.TEAM,
+            "services": content.SERVICES,
+        },
     )
-
-def certificates(request):
-    return render(request, "web/certificates.html")
 
 
 def certificates(request):

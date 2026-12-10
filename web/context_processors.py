@@ -1,5 +1,5 @@
-from .models import SiteContact
+from . import content
+
 
 def site_contact(request):
-    contact, _ = SiteContact.objects.get_or_create(id=1)
-    return {"site_contact": contact}
+    return {"site_contact": {"whatsapp_number": content.WHATSAPP_NUMBER}}
